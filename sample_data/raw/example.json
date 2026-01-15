@@ -1,0 +1,13 @@
+{
+    "url": "https://example.com/docs/getting-started",
+    "title": "Example Doc",
+    "content": "This is synthetic sample content for structure demonstration only.",
+    "hash": "0c5b4003219e41a17f0ae9b84cc1b3ae2bf4d72c256b5671199f6bfb1de77b1f",
+    "metadata": {
+        "author": null,
+        "hostname": "example.com",
+        "date": null,
+        "categories": [],
+        "tags": []
+    }
+}

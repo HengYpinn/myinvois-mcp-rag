@@ -1,0 +1,35 @@
+﻿name: Monthly Doc Sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_artifacts:
+        description: "Upload scraped artifacts (public in a public repo)."
+        required: false
+        default: "false"
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Start Qdrant
+        run: docker compose up -d
+      - name: Wait for Qdrant
+        run: sleep 5
+      - name: Sync docs
+        run: python scripts/sync_docs.py
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        if: ${{ inputs.publish_artifacts == 'true' }}
+        with:
+          name: myinvois-docs-${{ github.run_id }}
+          path: data/
+          retention-days: 30

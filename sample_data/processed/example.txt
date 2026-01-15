@@ -1,0 +1,4 @@
+Source URL: https://example.com/docs/getting-started
+Title: Example Doc
+
+This is synthetic sample content for structure demonstration only.
